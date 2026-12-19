@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --navy-deep: #071426;
+    --royal-blue: #155EEF;
+    --electric-blue: #38BDF8;
+    --accent-red: #EF4444;
+    --light-grey: #E5E7EB;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.28);
+    color: #ffffff;
+  }
+}
+
+/* Subtle engineering PCB / blueprint grid background */
+.engineering-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.engineering-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(21, 94, 239, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 94, 239, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom crisp scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 94, 239, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #071426 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+}

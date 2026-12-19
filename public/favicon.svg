@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#071426" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#155EEF" stroke-opacity="0.55" stroke-width="2" />
+  <!-- IC Pins -->
+  <path d="M22 10V16M32 10V16M42 10V16M22 48V54M32 48V54M42 48V54M10 24H16M10 32H16M10 40H16M48 24H54M48 32H54M48 40H54" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+  <!-- Core Die -->
+  <rect x="16" y="16" width="32" height="32" rx="6" fill="#0B1F3A" stroke="#38BDF8" stroke-width="2" />
+  <!-- Geometric Monogram A + Signal Pulse -->
+  <path d="M23 40L29.5 24L36 40" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M25.5 35H33.5" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="41" cy="25" r="2.6" fill="#155EEF" stroke="#38BDF8" stroke-width="1.5" />
+  <path d="M38 40H42" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" />
+</svg>
