@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { AlertCircle, CheckCircle2, Loader2, X } from 'lucide-react';
 import { AboutEducationSection } from './components/AboutEducationSection';
 import { BackToTop } from './components/BackToTop';
 import { CertificateModal } from './components/CertificateModal';
@@ -31,6 +32,40 @@ export function App() {
   const [selectedCertificate, setSelectedCertificate] = useState<CertificationItem | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [preloaderDone, setPreloaderDone] = useState(false);
+  const [pdfStatus, setPdfStatus] = useState<'idle' | 'generating' | 'success' | 'error'>('idle');
+  const [pdfStatusMessage, setPdfStatusMessage] = useState<string>('');
+  const pdfLockRef = useRef(false);
+  const pdfToastTimerRef = useRef<number | null>(null);
+
+  const handleDownloadPortfolioPdf = useCallback(async () => {
+    if (pdfLockRef.current) return;
+    pdfLockRef.current = true;
+    if (pdfToastTimerRef.current) {
+      window.clearTimeout(pdfToastTimerRef.current);
+      pdfToastTimerRef.current = null;
+    }
+
+    setPdfStatus('generating');
+    setPdfStatusMessage('Preparing your portfolio PDF...');
+
+    try {
+      const { generatePortfolioPdf } = await import('./utils/generatePortfolioPdf');
+      const result = await generatePortfolioPdf();
+      setPdfStatus('success');
+      setPdfStatusMessage(
+        `${result.filename} downloaded (${result.pageCount} A4 pages).`
+      );
+      pdfToastTimerRef.current = window.setTimeout(() => {
+        setPdfStatus('idle');
+      }, 6000);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to generate PDF.';
+      setPdfStatus('error');
+      setPdfStatusMessage(`PDF generation failed: ${msg}`);
+    } finally {
+      pdfLockRef.current = false;
+    }
+  }, []);
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true);
@@ -101,10 +136,20 @@ export function App() {
           Skip to main content
         </a>
 
-        <Navbar activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
+        <Navbar
+          activeSection={activeSection}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onDownloadPortfolioPdf={handleDownloadPortfolioPdf}
+          isGeneratingPdf={pdfStatus === 'generating'}
+        />
 
         <main id="main-content">
-          <HeroSection onOpenResume={() => setResumeOpen(true)} />
+          <HeroSection
+            onOpenResume={() => setResumeOpen(true)}
+            onDownloadPortfolioPdf={handleDownloadPortfolioPdf}
+            isGeneratingPdf={pdfStatus === 'generating'}
+          />
           <AboutEducationSection />
           <SkillsSection />
           <ProjectsSection onExploreProject={setSelectedProject} />
@@ -122,6 +167,37 @@ export function App() {
           onClose={() => setSelectedCertificate(null)}
         />
         <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+
+        {pdfStatus !== 'idle' && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-4 left-4 right-4 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/95 px-4 py-3 text-xs font-medium text-[#071426] shadow-xl backdrop-blur-md dark:border-[#1E3B63] dark:bg-[#0B1B33]/95 dark:text-white sm:bottom-6 sm:left-6 sm:right-auto"
+          >
+            <div className="flex items-center gap-2.5">
+              {pdfStatus === 'generating' && (
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#155EEF] dark:text-[#38BDF8]" />
+              )}
+              {pdfStatus === 'success' && (
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              )}
+              {pdfStatus === 'error' && (
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#EF4444]" />
+              )}
+              <span>{pdfStatusMessage}</span>
+            </div>
+            {pdfStatus !== 'generating' && (
+              <button
+                type="button"
+                onClick={() => setPdfStatus('idle')}
+                aria-label="Dismiss PDF notification"
+                className="rounded p-1 text-slate-500 hover:text-[#071426] dark:text-slate-400 dark:hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </MotionConfig>
   );

@@ -8,6 +8,7 @@ A responsive, modern engineering portfolio website built for **Antony Amalesh J*
 - **Tailwind CSS v4** (dark/light engineering theme with `#071426` Deep Navy, `#155EEF` Royal Blue, `#38BDF8` Electric Blue, and `#EF4444` Alert Accent)
 - **Framer Motion** (subtle animations with automatic `prefers-reduced-motion` support)
 - **Lucide React** icons
+- **jsPDF** + **html2canvas-pro** (on-demand multi-page A4 `DOWNLOAD PORTFOLIO PDF` export)
 
 ## Key Features & Sections
 
@@ -21,6 +22,7 @@ A responsive, modern engineering portfolio website built for **Antony Amalesh J*
 5. **Other Engineering Projects**: Transparent `Draft — Awaiting Verification` entries for candidate embedded/IoT hardware projects (`ESP32-Based Automatic Shopping Trolley`, `Smart Student Attendance System`, `Face Recognition & IoT-Based Attendance Integration`).
 6. **Certifications & Achievements**: Verified **MATLAB Onramp** (MathWorks Training Services, `100%`, `11 October 2026`) with interactive certificate viewer modal and verified project milestones timeline.
 7. **My Journey & Contact**: Developmental engineering roadmap, social channels, printable Resume Preview (`Print / Save as PDF`), and a static-safe Inquiry Composer that never fakes email delivery.
+8. **Complete Portfolio PDF Export (`DOWNLOAD PORTFOLIO PDF`)**: Code-split multi-page A4 PDF generator (`Antony_Amalesh_J_Portfolio.pdf`) compiling all portfolio sections, project case studies, screenshots, clickable hyperlinks, footers, and page numbers (`Page X of Y`).
 
 ---
 

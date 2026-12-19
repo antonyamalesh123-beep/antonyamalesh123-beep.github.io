@@ -3,8 +3,10 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Cpu,
+  Download,
   ExternalLink,
   FileText,
+  Loader2,
   Mail,
   Radio,
   Terminal,
@@ -14,6 +16,8 @@ import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface HeroSectionProps {
   onOpenResume: () => void;
+  onDownloadPortfolioPdf: () => void;
+  isGeneratingPdf: boolean;
 }
 
 type NodeKey = 'mcu' | 'sensors' | 'firmware' | 'software';
@@ -52,7 +56,11 @@ const HARDWARE_NODES: Record<
  * Section 1 — Hero / Home with headline, actions, social links,
  * and an interactive electronics + software system architecture visual.
  */
-export function HeroSection({ onOpenResume }: HeroSectionProps) {
+export function HeroSection({
+  onOpenResume,
+  onDownloadPortfolioPdf,
+  isGeneratingPdf,
+}: HeroSectionProps) {
   const [selectedNode, setSelectedNode] = useState<NodeKey>('mcu');
   const github = PORTFOLIO_DATA.socials.find((s) => s.id === 'github');
   const linkedin = PORTFOLIO_DATA.socials.find((s) => s.id === 'linkedin');
@@ -107,6 +115,26 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               <span>View My Projects</span>
               <ArrowRight className="h-4 w-4" />
             </a>
+
+            <button
+              type="button"
+              onClick={onDownloadPortfolioPdf}
+              disabled={isGeneratingPdf}
+              aria-busy={isGeneratingPdf}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#155EEF]/40 bg-[#155EEF]/10 px-5 py-3 text-sm font-semibold text-[#155EEF] transition-all hover:bg-[#155EEF] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] disabled:cursor-wait disabled:opacity-70 dark:border-[#38BDF8]/40 dark:bg-[#38BDF8]/15 dark:text-[#38BDF8] dark:hover:bg-[#38BDF8] dark:hover:text-[#071426]"
+            >
+              {isGeneratingPdf ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Preparing your portfolio PDF...</span>
+                </>
+              ) : (
+                <>
+                  <Download className="h-4 w-4" />
+                  <span>DOWNLOAD PORTFOLIO PDF</span>
+                </>
+              )}
+            </button>
 
             <button
               type="button"

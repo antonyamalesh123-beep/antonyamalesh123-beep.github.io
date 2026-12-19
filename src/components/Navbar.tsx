@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Download, Loader2, Menu, Moon, Sun, X } from 'lucide-react';
 import type { ThemeMode } from '../data/portfolioData';
 
 export interface NavItem {
@@ -21,13 +21,21 @@ interface NavbarProps {
   activeSection: string;
   theme: ThemeMode;
   onToggleTheme: () => void;
+  onDownloadPortfolioPdf: () => void;
+  isGeneratingPdf: boolean;
 }
 
 /**
  * Sticky responsive navigation bar with active section tracking,
- * theme switch, and accessible mobile menu drawer.
+ * theme switch, Portfolio PDF export, and accessible mobile menu drawer.
  */
-export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
+export function Navbar({
+  activeSection,
+  theme,
+  onToggleTheme,
+  onDownloadPortfolioPdf,
+  isGeneratingPdf,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -102,9 +110,25 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
+          <button
+            type="button"
+            onClick={onDownloadPortfolioPdf}
+            disabled={isGeneratingPdf}
+            aria-busy={isGeneratingPdf}
+            title="Download complete portfolio as A4 PDF"
+            className="hidden items-center gap-1.5 rounded-lg border border-[#155EEF]/35 bg-[#155EEF]/10 px-3 py-2 text-xs font-semibold text-[#155EEF] transition-colors hover:bg-[#155EEF] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] disabled:cursor-wait disabled:opacity-70 dark:border-[#38BDF8]/35 dark:bg-[#0B1E38] dark:text-[#38BDF8] dark:hover:bg-[#38BDF8] dark:hover:text-[#071426] sm:inline-flex"
+          >
+            {isGeneratingPdf ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Download className="h-3.5 w-3.5" />
+            )}
+            <span>{isGeneratingPdf ? 'Preparing...' : 'Portfolio PDF'}</span>
+          </button>
+
           <a
             href="#contact"
-            className="hidden rounded-lg bg-[#155EEF] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1249C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] sm:inline-flex"
+            className="hidden rounded-lg bg-[#155EEF] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1249C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] md:inline-flex"
           >
             Connect
           </a>
@@ -147,6 +171,27 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                 </a>
               );
             })}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onDownloadPortfolioPdf();
+              }}
+              disabled={isGeneratingPdf}
+              className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-[#155EEF]/40 bg-[#155EEF]/10 px-3 py-2.5 text-sm font-semibold text-[#155EEF] dark:border-[#38BDF8]/40 dark:bg-[#38BDF8]/15 dark:text-[#38BDF8]"
+            >
+              {isGeneratingPdf ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Preparing your portfolio PDF...</span>
+                </>
+              ) : (
+                <>
+                  <Download className="h-4 w-4" />
+                  <span>DOWNLOAD PORTFOLIO PDF</span>
+                </>
+              )}
+            </button>
           </nav>
         </div>
       )}
